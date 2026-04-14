@@ -14,6 +14,14 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         })();
         return true;
     }
+
+    if (request.action === "getText") {
+        (async () => {
+            const response = await getText(request.path);
+            sendResponse(response);
+        })();
+        return true;
+    }
 });
 
 function getCurrentPatientId() {
@@ -27,6 +35,37 @@ function getCurrentPatientId() {
 function getApiRoot() {
     const documentUrl = new URL(window.location.href);
     return documentUrl.origin;
+}
+
+async function getText(resourcePath) {
+    const url = `${getApiRoot()}${resourcePath}`;
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            return {
+                ok: false,
+                status: response.status,
+                statusText: response.statusText,
+                text: null,
+            };
+        }
+
+        return {
+            ok: true,
+            status: response.status,
+            statusText: response.statusText,
+            text: await response.text(),
+        };
+    } catch (error) {
+        return {
+            ok: false,
+            status: null,
+            statusText: error.message,
+            text: null,
+        };
+    }
 }
 
 async function getResource(resourcePath) {

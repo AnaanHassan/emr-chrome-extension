@@ -6,6 +6,7 @@ import { getActiveTab, getCurrentPatientId } from "../../../api/emr-api";
 import ErrorMessage from "./error-message";
 import LoadingSpinner from "./loading-spinner";
 import RadiologyBrowser from "./radiology-browser";
+import PatientInformation from "./patient-info";
 import { CopyPlusIcon, ExternalLink, RefreshCwIcon } from "lucide-react";
 import { ToolBar, ToolBarButton } from "./toolbar";
 import { ActiveTabContext } from "./activetab-context";
@@ -80,10 +81,13 @@ export default function App() {
     return (
         <div className="w-full h-full flex flex-col">
             <div className="flex items-center justify-between border-b border-gray-200 px-1.5 py-1">
-                <div className="font-mono text-sm">
-                    {patientId
-                        ? `IGMH${Number(patientId).toString().padStart(10, "0")}`
-                        : "No patient selected"}
+                <div className="text-sm">
+                    <div className="font-mono">
+                        {patientId
+                            ? `IGMH${Number(patientId).toString().padStart(10, "0")}`
+                            : "No patient selected"}
+                    </div>
+                    <PatientInformation patientId={patientId} />
                 </div>
                 <ToolBar>
                     {isPopUpWindow ? (
